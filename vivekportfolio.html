@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vivek Vishwakarma — Cybersecurity Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c0f;
+    --surface: #111318;
+    --surface2: #181b22;
+    --border: rgba(0,255,136,0.12);
+    --green: #00ff88;
+    --green-dim: rgba(0,255,136,0.15);
+    --green-glow: rgba(255, 0, 187, 0.06);
+    --red: #ff4466;
+    --amber: #ffb830;
+    --blue: #38bdf8;
+    --text: #e8eaf0;
+    --muted: #6b7280;
+    --mono: 'Share Tech Mono', monospace;
+    --sans: 'Syne', sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* Scanline overlay */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2.5rem;
+    background: rgba(10,12,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+  }
+  .nav-logo { font-family: var(--mono); font-size: 13px; color: var(--green); letter-spacing: 0.05em; }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a { font-family: var(--mono); font-size: 12px; color: var(--muted); text-decoration: none; letter-spacing: 0.08em; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--green); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 7rem 2.5rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,255,136,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,136,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black, transparent);
+  }
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--green);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-tag::before {
+    content: '';
+    display: inline-block; width: 24px; height: 1px;
+    background: var(--green);
+  }
+  .hero-name {
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.4rem;
+  }
+  .hero-name .accent { color: var(--green); }
+  .hero-title {
+    font-family: var(--mono);
+    font-size: clamp(13px, 2vw, 16px);
+    color: var(--muted);
+    margin-bottom: 2.5rem;
+    letter-spacing: 0.05em;
+  }
+  .hero-title span { color: var(--amber); }
+  .hero-bio {
+    max-width: 560px;
+    font-size: 16px;
+    color: #a1a8b8;
+    line-height: 1.75;
+    margin-bottom: 2.5rem;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .btn-primary {
+    font-family: var(--mono); font-size: 13px;
+    padding: 12px 28px;
+    background: var(--green); color: #0a0c0f;
+    border: none; border-radius: 2px;
+    cursor: pointer; text-decoration: none;
+    letter-spacing: 0.08em;
+    transition: opacity 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+  .btn-outline {
+    font-family: var(--mono); font-size: 13px;
+    padding: 12px 28px;
+    background: transparent; color: var(--green);
+    border: 1px solid var(--green);
+    border-radius: 2px;
+    cursor: pointer; text-decoration: none;
+    letter-spacing: 0.08em;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-outline:hover { background: var(--green-dim); transform: translateY(-1px); }
+
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem;
+    flex-wrap: wrap;
+  }
+  .stat-item { }
+  .stat-num {
+    font-size: 2rem; font-weight: 800;
+    color: var(--green); line-height: 1;
+    display: block;
+  }
+  .stat-label {
+    font-family: var(--mono); font-size: 11px;
+    color: var(--muted); letter-spacing: 0.1em;
+    text-transform: uppercase; margin-top: 4px;
+  }
+
+  .terminal-badge {
+    position: absolute; right: 5%; top: 30%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.2rem 1.5rem;
+    font-family: var(--mono); font-size: 12px;
+    line-height: 2;
+    max-width: 320px;
+    display: none;
+  }
+  @media(min-width: 900px) { .terminal-badge { display: block; } }
+  .terminal-badge .tb-header {
+    display: flex; gap: 6px; margin-bottom: 12px;
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-r { background: var(--red); }
+  .dot-y { background: var(--amber); }
+  .dot-g { background: var(--green); }
+  .tb-line-green { color: var(--green); }
+  .tb-line-blue { color: var(--blue); }
+  .tb-line-muted { color: var(--muted); }
+  .tb-line-amber { color: var(--amber); }
+  .tb-line-red { color: var(--red); }
+
+  /* SECTIONS */
+  section { padding: 5rem 2.5rem; }
+  .section-header {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 3rem;
+  }
+  .section-num {
+    font-family: var(--mono); font-size: 12px;
+    color: var(--green); letter-spacing: 0.1em;
+  }
+  .section-title {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 800; letter-spacing: -0.02em;
+  }
+  .section-line {
+    flex: 1; height: 1px;
+    background: linear-gradient(90deg, var(--border), transparent);
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .skill-card {
+    background: var(--surface);
+    padding: 1.5rem;
+    transition: background 0.2s;
+  }
+  .skill-card:hover { background: var(--surface2); }
+  .skill-icon {
+    font-family: var(--mono); font-size: 20px;
+    color: var(--green); margin-bottom: 10px;
+  }
+  .skill-name { font-weight: 700; font-size: 15px; margin-bottom: 6px; }
+  .skill-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .skill-bar-wrap {
+    margin-top: 12px;
+    background: rgba(255,255,255,0.06);
+    height: 3px; border-radius: 2px;
+  }
+  .skill-bar {
+    height: 3px; border-radius: 2px;
+    background: linear-gradient(90deg, var(--green), rgba(0,255,136,0.4));
+    transition: width 1s ease;
+  }
+  .skill-level { font-family: var(--mono); font-size: 10px; color: var(--green); margin-top: 4px; }
+
+  /* PROJECTS */
+  .projects-list { display: flex; flex-direction: column; gap: 1.5rem; }
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.8rem 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .project-card:hover { border-color: rgba(0,255,136,0.3); background: var(--surface2); }
+  .project-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--green);
+    transform: scaleY(0); transform-origin: bottom;
+    transition: transform 0.3s ease;
+  }
+  .project-card:hover::before { transform: scaleY(1); }
+  .project-meta {
+    display: flex; justify-content: space-between;
+    align-items: flex-start; margin-bottom: 12px;
+    flex-wrap: wrap; gap: 8px;
+  }
+  .project-title { font-size: 18px; font-weight: 700; }
+  .project-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag {
+    font-family: var(--mono); font-size: 10px;
+    padding: 3px 8px; border-radius: 2px;
+    letter-spacing: 0.08em;
+  }
+  .tag-green { background: var(--green-dim); color: var(--green); border: 1px solid rgba(0,255,136,0.2); }
+  .tag-red { background: rgba(255,68,102,0.1); color: var(--red); border: 1px solid rgba(255,68,102,0.2); }
+  .tag-amber { background: rgba(255,184,48,0.1); color: var(--amber); border: 1px solid rgba(255,184,48,0.2); }
+  .tag-blue { background: rgba(56,189,248,0.1); color: var(--blue); border: 1px solid rgba(56,189,248,0.2); }
+  .project-desc { font-size: 14px; color: #9aa3b2; line-height: 1.65; margin-bottom: 1.2rem; }
+  .project-findings { }
+  .findings-title {
+    font-family: var(--mono); font-size: 11px;
+    color: var(--muted); letter-spacing: 0.1em;
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  .findings-list { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .findings-list li {
+    font-family: var(--mono); font-size: 12px;
+    color: #8a9ab0;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .findings-list li::before {
+    content: '→'; color: var(--green); font-size: 11px;
+  }
+  .severity-badge {
+    display: inline-block;
+    font-family: var(--mono); font-size: 9px;
+    padding: 2px 7px; border-radius: 2px;
+    letter-spacing: 0.1em;
+    margin-left: auto;
+  }
+  .sev-critical { background: rgba(255,68,102,0.15); color: var(--red); }
+  .sev-high { background: rgba(255,184,48,0.15); color: var(--amber); }
+  .sev-medium { background: rgba(56,189,248,0.15); color: var(--blue); }
+
+  /* TOOLS */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+  }
+  .tool-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.2rem;
+    text-align: center;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .tool-item:hover { border-color: rgba(0,255,136,0.35); transform: translateY(-2px); }
+  .tool-logo {
+    font-family: var(--mono); font-size: 22px;
+    color: var(--green); margin-bottom: 8px;
+    display: block;
+  }
+  .tool-name { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .tool-use { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+
+  /* CERTS */
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+  .cert-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.4rem;
+    display: flex; gap: 14px; align-items: flex-start;
+  }
+  .cert-icon {
+    width: 40px; height: 40px;
+    background: var(--green-dim);
+    border: 1px solid rgba(0,255,136,0.2);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .cert-name { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .cert-issuer { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .cert-year { font-family: var(--mono); font-size: 11px; color: var(--green); margin-top: 4px; }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 4rem 2.5rem;
+  }
+  .contact-label {
+    font-family: var(--mono); font-size: 12px;
+    color: var(--green); letter-spacing: 0.15em;
+    text-transform: uppercase; margin-bottom: 1rem;
+  }
+  .contact-heading {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800; letter-spacing: -0.03em;
+    margin-bottom: 1.2rem;
+  }
+  .contact-heading .accent { color: var(--green); }
+  .contact-sub { color: var(--muted); font-size: 15px; margin-bottom: 2rem; }
+  .contact-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .contact-link {
+    font-family: var(--mono); font-size: 12px;
+    color: var(--muted); text-decoration: none;
+    padding: 8px 20px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    transition: all 0.2s;
+    letter-spacing: 0.08em;
+  }
+  .contact-link:hover { color: var(--green); border-color: rgba(0,255,136,0.4); }
+
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 1.5rem 2.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 8px;
+  }
+  footer span { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  footer .green { color: var(--green); }
+
+  /* ANIMATIONS */
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+  .cursor::after {
+    content: '_';
+    animation: blink 1s infinite;
+    color: var(--green);
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero > * { animation: fadeUp 0.6s ease both; }
+  .hero-tag { animation-delay: 0.1s; }
+  .hero-name { animation-delay: 0.2s; }
+  .hero-title { animation-delay: 0.3s; }
+  .hero-bio { animation-delay: 0.4s; }
+  .hero-cta { animation-delay: 0.5s; }
+  .hero-stats { animation-delay: 0.6s; }
+
+  @media(max-width:600px) {
+    nav { padding: 1rem 1.2rem; }
+    section { padding: 3.5rem 1.2rem; }
+    .hero { padding: 6rem 1.2rem 3rem; }
+    .hero-stats { gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">vivek@vishwakarma</span>
+  <div class="nav-links">
+    <a href="#skills">skills</a>
+    <a href="#projects">projects</a>
+    <a href="#tools">tools</a>
+    <a href="#certs">certs</a>
+    <a href="#contact">contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+
+  <div class="hero-tag">Cybersecurity Student · VAPT Practitioner</div>
+  <h1 class="hero-name">Vivek<br><span class="accent">Vishwakarma</span></h1>
+  <p class="hero-title">Penetration Tester · <span>Bug Hunter</span> · Ethical Hacker</p>
+  <p class="hero-bio">
+    Final-year cybersecurity student specializing in Vulnerability Assessment and Penetration Testing (VAPT). I break applications legally — finding weaknesses before attackers do, using Burp Suite, Nmap, and industry-standard methodologies.
+  </p>
+  <div class="hero-cta">
+    <a href="#projects" class="btn-primary">View my findings</a>
+    <a href="#contact" class="btn-outline">Hire me</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num">23+</span>
+      <span class="stat-label">Vulnerabilities Found</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">8</span>
+      <span class="stat-label">Lab Engagements</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">4</span>
+      <span class="stat-num" style="font-size:1.2rem; color: var(--amber);">CVE Reports</span>
+    </div>
+  </div>
+
+  <div class="terminal-badge">
+    <div class="tb-header">
+      <span class="dot dot-r"></span>
+      <span class="dot dot-y"></span>
+      <span class="dot dot-g"></span>
+    </div>
+    <div class="tb-line-muted"># latest engagement</div>
+    <div class="tb-line-green">$ nmap -sV -p- 192.168.1.0/24</div>
+    <div class="tb-line-blue">[+] 3 hosts up · 47 open ports</div>
+    <div class="tb-line-green">$ burpsuite --project=dvwa</div>
+    <div class="tb-line-amber">[!] SQLi found in /login.php</div>
+    <div class="tb-line-red">[CRITICAL] Auth bypass possible</div>
+    <div class="tb-line-green">$ generating_report.py <span class="cursor"></span></div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Core Skills</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">[BS]</div>
+      <div class="skill-name">Burp Suite Pro</div>
+      <div class="skill-desc">Web application interception, active/passive scanning, Intruder fuzzing, Repeater for manual testing, and extension usage.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:88%"></div></div>
+      <div class="skill-level">88% — Advanced</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">[NM]</div>
+      <div class="skill-name">Nmap & Network Scanning</div>
+      <div class="skill-desc">Host discovery, port scanning, service/version detection, OS fingerprinting, and NSE scripted vulnerability checks.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:92%"></div></div>
+      <div class="skill-level">92% — Advanced</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">[WS]</div>
+      <div class="skill-name">Web Application Security</div>
+      <div class="skill-desc">OWASP Top 10 exploitation — SQLi, XSS, CSRF, IDOR, SSRF, broken authentication, and insecure deserialization.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div>
+      <div class="skill-level">85% — Advanced</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">[VF]</div>
+      <div class="skill-name">Vulnerability Assessment</div>
+      <div class="skill-desc">Structured VAPT methodology, CVSS scoring, risk classification, PoC development, and professional report writing.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:80%"></div></div>
+      <div class="skill-level">80% — Proficient</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">[RE]</div>
+      <div class="skill-name">Reconnaissance</div>
+      <div class="skill-desc">OSINT, passive/active recon, subdomain enumeration with Amass & Subfinder, Google dorking, Shodan/Censys querying.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:83%"></div></div>
+      <div class="skill-level">83% — Proficient</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">[PT]</div>
+      <div class="skill-name">Python for Security</div>
+      <div class="skill-desc">Scripting automation tools, custom payload generators, exploit development, and VAPT report templates.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:74%"></div></div>
+      <div class="skill-level">74% — Intermediate</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" style="background: var(--surface);">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">VAPT Engagements</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="projects-list">
+
+    <div class="project-card">
+      <div class="project-meta">
+        <div class="project-title">DVWA Full Web Application Pentest</div>
+        <div class="project-tags">
+          <span class="tag tag-green">Burp Suite</span>
+          <span class="tag tag-red">SQLi</span>
+          <span class="tag tag-amber">XSS</span>
+          <span class="tag tag-blue">OWASP</span>
+        </div>
+      </div>
+      <p class="project-desc">
+        Complete penetration test of Damn Vulnerable Web Application (DVWA) hosted on a local lab VM. Used Burp Suite Pro for intercepting all HTTP/S traffic, performed active scanning, manually tested all input vectors, and exploited multiple chained vulnerabilities to achieve admin access.
+      </p>
+      <div class="project-findings">
+        <p class="findings-title">Key Findings</p>
+        <ul class="findings-list">
+          <li>SQL Injection in login form — extracted full database credentials <span class="severity-badge sev-critical">CRITICAL</span></li>
+          <li>Stored XSS in guestbook — persistent payload executed on all visits <span class="severity-badge sev-high">HIGH</span></li>
+          <li>Command injection in file utility — RCE achieved on server <span class="severity-badge sev-critical">CRITICAL</span></li>
+          <li>CSRF on password change form — no token validation present <span class="severity-badge sev-medium">MEDIUM</span></li>
+          <li>File upload bypass — PHP webshell uploaded via MIME spoofing <span class="severity-badge sev-high">HIGH</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-meta">
+        <div class="project-title">Internal Network VAPT — Lab Environment</div>
+        <div class="project-tags">
+          <span class="tag tag-green">Nmap</span>
+          <span class="tag tag-blue">Metasploit</span>
+          <span class="tag tag-amber">SMB</span>
+        </div>
+      </div>
+      <p class="project-desc">
+        Full network penetration test of a simulated corporate LAN (192.168.10.0/24) using a structured methodology. Started with passive recon, moved to active Nmap scanning across all 65535 ports, identified vulnerable services, and exploited an unpatched SMB vulnerability.
+      </p>
+      <div class="project-findings">
+        <p class="findings-title">Key Findings</p>
+        <ul class="findings-list">
+          <li>EternalBlue (MS17-010) on Windows Server 2008 — full system compromise <span class="severity-badge sev-critical">CRITICAL</span></li>
+          <li>Anonymous FTP login enabled — sensitive config files exposed <span class="severity-badge sev-high">HIGH</span></li>
+          <li>Telnet service active on port 23 — cleartext credential capture <span class="severity-badge sev-high">HIGH</span></li>
+          <li>Open Redis port without authentication — arbitrary data read/write <span class="severity-badge sev-high">HIGH</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-meta">
+        <div class="project-title">HackTheBox — 12 Machine Compromises</div>
+        <div class="project-tags">
+          <span class="tag tag-green">CTF</span>
+          <span class="tag tag-red">Privilege Escalation</span>
+          <span class="tag tag-blue">Web Exploits</span>
+        </div>
+      </div>
+      <p class="project-desc">
+        Completed 12 retired and active machines on HackTheBox ranging from Easy to Hard difficulty. Applied real-world attack techniques including web application exploitation, service enumeration, lateral movement, and Linux/Windows privilege escalation to capture root/admin flags.
+      </p>
+      <div class="project-findings">
+        <p class="findings-title">Notable Techniques Used</p>
+        <ul class="findings-list">
+          <li>LFI to RCE via PHP log poisoning on web machine</li>
+          <li>JWT secret brute-force for authentication bypass</li>
+          <li>Sudo misconfiguration exploited for Linux root escalation</li>
+          <li>Directory traversal to expose .env with DB credentials</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-meta">
+        <div class="project-title">WordPress Site Security Audit</div>
+        <div class="project-tags">
+          <span class="tag tag-green">WPScan</span>
+          <span class="tag tag-amber">Burp Suite</span>
+          <span class="tag tag-blue">Plugin CVEs</span>
+        </div>
+      </div>
+      <p class="project-desc">
+        Security assessment of a test WordPress installation. Enumerated users, plugins, and themes using WPScan. Identified outdated plugins with known CVEs and confirmed exploitability using Burp Suite. Documented all findings with risk ratings and remediation steps.
+      </p>
+      <div class="project-findings">
+        <p class="findings-title">Key Findings</p>
+        <ul class="findings-list">
+          <li>Contact Form 7 — unauthenticated file upload (CVE-2020-35489) <span class="severity-badge sev-critical">CRITICAL</span></li>
+          <li>Username enumeration via /wp-json/wp/v2/users endpoint <span class="severity-badge sev-medium">MEDIUM</span></li>
+          <li>XML-RPC enabled — brute-force amplification attack vector <span class="severity-badge sev-high">HIGH</span></li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Tools & Arsenal</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="tools-grid">
+    <div class="tool-item">
+      <span class="tool-logo">[BS]</span>
+      <div class="tool-name">Burp Suite</div>
+      <div class="tool-use">Web app testing</div>
+    </div>
+    <div class="tool-item">
+      <span class="tool-logo">[NM]</span>
+      <div class="tool-name">Nmap</div>
+      <div class="tool-use">Network scanning</div>
+    </div>
+    <div class="tool-item">
+      <span class="tool-logo">[MS]</span>
+      <div class="tool-name">Metasploit</div>
+      <div class="tool-use">Exploitation framework</div>
+    </div>
+    <div class="tool-item">
+      <span class="tool-logo">[GB]</span>
+      <div class="tool-name">Gobuster</div>
+      <div class="tool-use">Directory bruteforce</div>
+    </div>
+    <div class="tool-item">
+      <span class="tool-logo">[WP]</span>
+      <div class="tool-name">WPScan</div>
+      <div class="tool-use">WordPress auditing</div>
+    </div>
+    <div class="tool-item">
+      <span class="tool-logo">[HY]</span>
+      <div class="tool-name">Hydra</div>
+      <div class="tool-use">Credential brute-force</div>
+    </div>
+    <div class="tool-item">
+      <span class="tool-logo">[SF]</span>
+      <div class="tool-name">Subfinder</div>
+      <div class="tool-use">Subdomain enumeration</div>
+    </div>
+    <div class="tool-item">
+      <span class="tool-logo">[WR]</span>
+      <div class="tool-name">Wireshark</div>
+      <div class="tool-use">Traffic analysis</div>
+    </div>
+    <div class="tool-item">
+      <span class="tool-logo">[NE]</span>
+      <div class="tool-name">Netcat</div>
+      <div class="tool-use">Shells & pivoting</div>
+    </div>
+    <div class="tool-item">
+      <span class="tool-logo">[SS]</span>
+      <div class="tool-name">sqlmap</div>
+      <div class="tool-use">SQL injection automation</div>
+    </div>
+    <div class="tool-item">
+      <span class="tool-logo">[KL]</span>
+      <div class="tool-name">Kali Linux</div>
+      <div class="tool-use">Primary attack OS</div>
+    </div>
+    <div class="tool-item">
+      <span class="tool-logo">[AM]</span>
+      <div class="tool-name">Amass</div>
+      <div class="tool-use">OSINT & recon</div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certs" style="background: var(--surface);">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Certifications & Training</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="certs-grid">
+    <div class="cert-card">
+      <div class="cert-icon">🛡</div>
+      <div>
+        <div class="cert-name">CEH — Certified Ethical Hacker</div>
+        <div class="cert-issuer">EC-Council</div>
+        <div class="cert-year">2024 · In Progress</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🔐</div>
+      <div>
+        <div class="cert-name">CompTIA Security+</div>
+        <div class="cert-issuer">CompTIA</div>
+        <div class="cert-year">2023 · Completed</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">⚡</div>
+      <div>
+        <div class="cert-name">TryHackMe — Top 5%</div>
+        <div class="cert-issuer">TryHackMe</div>
+        <div class="cert-year">2024 · Active</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🎯</div>
+      <div>
+        <div class="cert-name">HackTheBox — Pro Hacker</div>
+        <div class="cert-issuer">Hack The Box</div>
+        <div class="cert-year">2024 · Active</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🌐</div>
+      <div>
+        <div class="cert-name">Web Application Hacking</div>
+        <div class="cert-issuer">PortSwigger Web Academy</div>
+        <div class="cert-year">2023 · Completed</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🐍</div>
+      <div>
+        <div class="cert-name">Python for Cybersecurity</div>
+        <div class="cert-issuer">Cybrary</div>
+        <div class="cert-year">2023 · Completed</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <p class="contact-label">Available for internships & freelance</p>
+  <h2 class="contact-heading">Let's work<br><span class="accent">together.</span></h2>
+  <p class="contact-sub">Open to VAPT internships, bug bounty collaborations, and cybersecurity projects.</p>
+  <div class="contact-links">
+    <a href="mailto:vv4554022@gmail.com" class="contact-link">Vivek.Vishwakarma@email.com</a>
+    <a href="https://www.linkedin.com/in/vivek-vishwakarma-133b38323
+" class="contact-link">LinkedIn</a>
+    <a href="https://github.com/Vivekamity" class="contact-link">GitHub</a>
+    <a href="#" class="contact-link">Download Resume</a>
+  </div>
+</div>
+
+<footer>
+  <span>© 2025 <span class="green">Vivek Vishwakarma</span></span>
+  <span>Built with purpose · Kali Linux + VS Code</span>
+  <span class="green">All testing conducted in authorized lab environments</span>
+</footer>
+
+</body>
+</html>
